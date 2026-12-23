@@ -11,7 +11,7 @@ export const NAV_LINKS = [
 export const HERO = {
   firstName: "Tanvi",
   lastName: "Deshpande",
-  role: "Aspiring product designer",
+  role: "Product designer",
   bio: "I keep every boarding pass, every photo strip, every stamp in my passport. My desk drawer never stood a chance, and neither did this website.",
 };
 
