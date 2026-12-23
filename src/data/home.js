@@ -12,7 +12,7 @@ export const HERO = {
   firstName: "Tanvi",
   lastName: "Deshpande",
   role: "Product designer",
-  bio: "I color-code every itinerary because one small detail can make a whole trip. Apps and websites are like that too. One small moment decides how the whole thing feels, and that's the part I love designing.",
+  bio: "I color-code every itinerary because one small detail can make a whole trip. Apps and websites are like that too. One confusing screen and people give up. I love designing the one that keeps them going.",
 };
 
 // Scrolls across the banner under the nav.
