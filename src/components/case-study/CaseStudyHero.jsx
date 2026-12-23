@@ -1,6 +1,7 @@
 import { usePeel } from "../../hooks/usePeel";
 import PlaneMark from "../illustrations/PlaneMark";
 import CaseStudyLabel from "./CaseStudyLabel";
+import CursorHint from "./CursorHint";
 
 const FRAME =
   "mx-auto max-w-[1000px] [filter:drop-shadow(0_14px_16px_rgba(0,0,0,.14))]";
@@ -111,6 +112,7 @@ export default function CaseStudyHero({
 // The pass stuck over its summary card, with the flap that draws the peeled part's underside.
 function PeelFrame({ pass, back }) {
   const { frame, card, flap, peeled, handlers } = usePeel();
+  const hint = peeled ? "Click to stick it back" : "Click or peel for summary";
   return (
     <div
       ref={frame}
@@ -130,13 +132,15 @@ function PeelFrame({ pass, back }) {
           aria-hidden="true"
         />
       </div>
-      {/* Keyboard access: its clicks bubble up to the frame's click handler. */}
+      <CursorHint target={frame}>{hint}</CursorHint>
+      {/* Keyboard and touch access: its clicks bubble up to the frame's click handler. With a mouse,
+          CursorHint shows the same words at the pointer instead. */}
       <button
         type="button"
         aria-expanded={peeled}
-        className="absolute -top-[13px] right-5 z-[6] translate-y-[5px] whitespace-nowrap rounded-full bg-airmail px-[13px] py-[6px] font-mono text-[10px] tracking-[1.2px] text-white opacity-0 shadow-[0_6px_14px_-8px_rgba(0,0,0,.6)] outline-none transition duration-[250ms] focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-gold group-hover:translate-y-0 group-hover:opacity-100"
+        className="absolute -top-[13px] right-5 z-[6] translate-y-[5px] whitespace-nowrap rounded-full bg-airmail px-[13px] py-[6px] font-mono text-[10px] tracking-[1.2px] text-white opacity-0 shadow-[0_6px_14px_-8px_rgba(0,0,0,.6)] outline-none transition duration-[250ms] focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-gold [@media(hover:none)]:group-hover:translate-y-0 [@media(hover:none)]:group-hover:opacity-100"
       >
-        {peeled ? "Click to stick it back" : "Click or peel for summary"}
+        {hint}
       </button>
     </div>
   );
